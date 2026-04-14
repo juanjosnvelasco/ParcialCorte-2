@@ -21,7 +21,6 @@ public class persona {
         this.fechaNacimiento = fechaNacimiento;
     }
 
-    // Getters y Setters
     public String getNombre() { return nombre; }
     public void setNombre(String nombre) { this.nombre = nombre; }
 
@@ -34,10 +33,10 @@ public class persona {
     public String getFechaNacimiento() { return fechaNacimiento; }
     public void setFechaNacimiento(String fechaNacimiento) { this.fechaNacimiento = fechaNacimiento; }
 
-    public void mostrarInfo() {
-        System.out.println("Nombre: " + nombre);
-        System.out.println("Dirección: " + direccion);
-        System.out.println("Teléfono: " + telefono);
-        System.out.println("Fecha de nacimiento: " + fechaNacimiento);
+    public String mostrarInfo() {
+        return "Nombre: " + nombre + "\n" +
+               "Dirección: " + direccion + "\n" +
+               "Teléfono: " + telefono + "\n" +
+               "Fecha: " + fechaNacimiento;
     }
 }

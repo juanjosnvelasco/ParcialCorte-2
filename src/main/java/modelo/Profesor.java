@@ -48,18 +48,21 @@ public class Profesor extends persona {
             return base + (base * 0.30);
         }
         return base;
-    }
-
-    
-    @Override
-    public void mostrarInfo() {
-        super.mostrarInfo();
-        System.out.println("Cédula: " + cedula);
-        System.out.println("Área: " + area);
-        System.out.println("Salario total: $" + calcularPago(true));
-    }
-
+    } 
     public double calcularPrestaciones() {
-        return calcularPago(true) * 0.19;
-    }
+    return calcularPago(true) * 0.19;
+}
+
+@Override
+public String mostrarInfo() {
+    return "Nombre: " + getNombre() + "\n" +
+           "Dirección: " + getDireccion() + "\n" +
+           "Teléfono: " + getTelefono() + "\n" +
+           "Fecha: " + getFechaNacimiento() + "\n" +
+           "Cédula: " + cedula + "\n" +
+           "Área: " + area + "\n" +
+           "Salario/Hora: $" + String.format("%.2f", salarioHora) + "\n" +
+           "Horas/Mes: " + horasMes + "\n" +
+           "Salario Total: $" + String.format("%.2f", calcularPago(true));
+}
 }

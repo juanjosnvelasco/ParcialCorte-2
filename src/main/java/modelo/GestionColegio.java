@@ -14,43 +14,58 @@ import java.util.Collections;
 
 public class GestionColegio {
     
-
     private ArrayList<Profesor> profesores = new ArrayList<>();
     private ArrayList<Estudiante> estudiantes = new ArrayList<>();
-
+    
     public void agregarProfesor(Profesor p) {
         profesores.add(p);
     }
-
+    
     public void agregarEstudiante(Estudiante e) {
         estudiantes.add(e);
     }
-
-    public void listarEstudiantes() {
-        System.out.println("===== LISTA DE ESTUDIANTES =====");
-        for (Estudiante e : estudiantes) {
-            e.mostrarInfo();
-            System.out.println("-------------------");
+    
+    public String listarEstudiantes() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("===== LISTA DE ESTUDIANTES =====\n");
+        
+        if (estudiantes.isEmpty()) {
+            sb.append("No hay estudiantes registrados.\n");
+            return sb.toString();
         }
+        
+        for (Estudiante e : estudiantes) {
+            sb.append(e.mostrarInfo()).append("\n");
+            sb.append("-------------------\n");
+        }
+        return sb.toString();
     }
-
-    public void listarProfesoresPorSalario() {
-        System.out.println("===== PROFESORES POR SALARIO (Mayor a Menor) =====");
-
+    
+    public String listarProfesoresPorSalario() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("===== PROFESORES POR SALARIO (Mayor a Menor) =====\n");
+        
+        if (profesores.isEmpty()) {
+            sb.append("No hay profesores registrados.\n");
+            return sb.toString();
+        }
         
         Collections.sort(profesores, (p1, p2) -> 
             Double.compare(p2.calcularPago(true), p1.calcularPago(true)));
-
+        
         double totalPrestaciones = 0;
-
+        
         for (Profesor p : profesores) {
-            p.mostrarInfo();
+            sb.append(p.mostrarInfo()).append("\n");
             double prest = p.calcularPrestaciones();
-            System.out.println("Prestaciones: $" + String.format("%.2f", prest));
+            sb.append("Prestaciones: $").append(String.format("%.2f", prest)).append("\n");
             totalPrestaciones += prest;
-            System.out.println("-------------------");
+            sb.append("-------------------\n");
         }
-
-        System.out.println("TOTAL PRESTACIONES SOCIALES: $" + String.format("%.2f", totalPrestaciones));
+        
+        sb.append("TOTAL PRESTACIONES SOCIALES: $")
+          .append(String.format("%.2f", totalPrestaciones)).append("\n");
+        
+        return sb.toString();
     }
 }

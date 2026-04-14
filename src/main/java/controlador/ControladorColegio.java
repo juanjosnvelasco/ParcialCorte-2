@@ -21,7 +21,7 @@ public class ControladorColegio {
 
     public ControladorColegio() {
         this.modelo = new GestionColegio();
-        this.vista = new FormularioPrincipal(this);   // Aquí se crea la vista
+        this.vista = new FormularioPrincipal(this);  
         vista.setVisible(true);
     }
 

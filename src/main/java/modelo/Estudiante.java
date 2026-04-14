@@ -26,9 +26,12 @@ public class Estudiante  extends persona {
     public void setGrado(String grado) { this.grado = grado; }
 
     @Override
-    public void mostrarInfo() {
-        super.mostrarInfo();
-        System.out.println("Código estudiante: " + codigoEstudiante);
-        System.out.println("Grado: " + grado);
-    }
+public String mostrarInfo() {
+    return "Nombre: " + getNombre() + "\n" +
+           "Dirección: " + getDireccion() + "\n" +
+           "Teléfono: " + getTelefono() + "\n" +
+           "Fecha: " + getFechaNacimiento() + "\n" +
+           "Código: " + codigoEstudiante + "\n" +
+           "Grado: " + grado;
+ }
 }
