@@ -8,6 +8,40 @@ package controlador;
  *
  * @author juanc
  */
+
+import modelo.GestionColegio;
+import modelo.Profesor;
+import modelo.Estudiante;
+import vista.FormularioPrincipal;
+
 public class ControladorColegio {
     
+    private GestionColegio modelo;
+    private FormularioPrincipal vista;
+
+    public ControladorColegio() {
+        this.modelo = new GestionColegio();
+        this.vista = new FormularioPrincipal(this);   // Aquí se crea la vista
+        vista.setVisible(true);
+    }
+
+    public void agregarProfesor(String nombre, String direccion, String telefono, String fecha,
+                                String cedula, String area, double salarioHora, int horasMes) {
+        Profesor p = new Profesor(nombre, direccion, telefono, fecha, cedula, area, salarioHora, horasMes);
+        modelo.agregarProfesor(p);
+    }
+
+    public void agregarEstudiante(String nombre, String direccion, String telefono, String fecha,
+                                  String codigo, String grado) {
+        Estudiante e = new Estudiante(nombre, direccion, telefono, fecha, codigo, grado);
+        modelo.agregarEstudiante(e);
+    }
+
+    public void mostrarListaEstudiantes() {
+        modelo.listarEstudiantes();
+    }
+
+    public void mostrarProfesoresPorSalario() {
+        modelo.listarProfesoresPorSalario();
+    }
 }
