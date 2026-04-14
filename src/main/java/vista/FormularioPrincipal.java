@@ -10,18 +10,17 @@ package vista;
  */
 
 import controlador.ControladorColegio;
-import java.awt.Color;
 
 public class FormularioPrincipal extends javax.swing.JFrame {
 
     private ControladorColegio controlador;
 
-    
     public FormularioPrincipal(ControladorColegio controlador) {
         this.controlador = controlador;
         initComponents();
         this.setTitle("Sistema Colegio - Registro MVC");
-        this.setLocationRelativeTo(null); 
+        this.setLocationRelativeTo(null);
+        this.setResizable(false);
     }
 
     private void btnAgregarProfesorActionPerformed(java.awt.event.ActionEvent evt) {
@@ -36,6 +35,7 @@ public class FormularioPrincipal extends javax.swing.JFrame {
             int horasMes = Integer.parseInt(txtHorasMes.getText().trim());
 
             controlador.agregarProfesor(nombre, direccion, telefono, fecha, cedula, area, salarioHora, horasMes);
+            
             limpiarCamposProfesor();
             txtAreaMensajes.append("✓ Profesor agregado correctamente\n");
         } catch (Exception e) {
@@ -53,6 +53,7 @@ public class FormularioPrincipal extends javax.swing.JFrame {
             String grado = txtGrado.getText().trim();
 
             controlador.agregarEstudiante(nombre, direccion, telefono, fecha, codigo, grado);
+            
             limpiarCamposEstudiante();
             txtAreaMensajes.append("✓ Estudiante agregado correctamente\n");
         } catch (Exception e) {
@@ -94,8 +95,7 @@ public class FormularioPrincipal extends javax.swing.JFrame {
         txtAreaMensajes.append(mensaje + "\n");
     }
 
-   
-
+    
     @SuppressWarnings("unchecked")
     private void initComponents() {
         
@@ -106,11 +106,42 @@ public class FormularioPrincipal extends javax.swing.JFrame {
     private javax.swing.JButton btnAgregarProfesor;
     private javax.swing.JButton btnListarEstudiantes;
     private javax.swing.JButton btnListarProfesores;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
+
+    
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+
+    
+    private javax.swing.JTextField txtNombre;
+    private javax.swing.JTextField txtDireccion;
+    private javax.swing.JTextField txtTelefono;
+    private javax.swing.JTextField txtFecha;
+    private javax.swing.JTextField txtCedula;
+    private javax.swing.JTextField txtArea;
+    private javax.swing.JTextField txtSalarioHora;
+    private javax.swing.JTextField txtHorasMes;
+
+    
+    private javax.swing.JTextField txtNombreEst;
+    private javax.swing.JTextField txtDireccionEst;
+    private javax.swing.JTextField txtTelefonoEst;
+    private javax.swing.JTextField txtFechaEst;
+    private javax.swing.JTextField txtCodigoEst;
+    private javax.swing.JTextField txtGrado;
+
+    
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextArea txtAreaMensajes;
 
-    private javax.swing.JTextField txtNombre, txtDireccion, txtTelefono, txtFecha, txtCedula, txtArea, txtSalarioHora, txtHorasMes;
-    private javax.swing.JTextField txtNombreEst, txtDireccionEst, txtTelefonoEst, txtFechaEst, txtCodigoEst, txtGrado;
+    
 }
