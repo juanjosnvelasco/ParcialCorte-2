@@ -34,9 +34,9 @@ public class persona {
     public void setFechaNacimiento(String fechaNacimiento) { this.fechaNacimiento = fechaNacimiento; }
 
     public String mostrarInfo() {
-        return "Nombre: " + nombre + "\n" +
-               "Dirección: " + direccion + "\n" +
-               "Teléfono: " + telefono + "\n" +
-               "Fecha: " + fechaNacimiento;
-    }
+    return "Nombre: " + nombre + "\n" +
+           "Dirección: " + direccion + "\n" +
+           "Teléfono: " + telefono + "\n" +
+           "Fecha Nac: " + fechaNacimiento;
+ }
 }

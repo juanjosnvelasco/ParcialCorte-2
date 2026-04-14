@@ -38,7 +38,7 @@ public class FormularioPrincipal extends JFrame {
     setLayout(null);
     setSize(700, 600);
 
-    // ── PROFESOR ──
+    
     JLabel lblTitProf = new JLabel("=== PROFESOR ===");
     lblTitProf.setBounds(20, 10, 200, 20);
     add(lblTitProf);
@@ -60,7 +60,7 @@ public class FormularioPrincipal extends JFrame {
     btnListarProfesores.setBounds(180, 285, 150, 30);
     add(btnListarProfesores);
 
-    // ── ESTUDIANTE ──
+    
     JLabel lblTitEst = new JLabel("=== ESTUDIANTE ===");
     lblTitEst.setBounds(370, 10, 200, 20);
     add(lblTitEst);
@@ -80,14 +80,14 @@ public class FormularioPrincipal extends JFrame {
     btnListarEstudiantes.setBounds(540, 225, 140, 30);
     add(btnListarEstudiantes);
 
-    // ── Área de mensajes ──
+    
     txtAreaMensajes = new JTextArea();
     txtAreaMensajes.setEditable(false);
     JScrollPane scroll = new JScrollPane(txtAreaMensajes);
     scroll.setBounds(20, 330, 650, 220);
     add(scroll);
 
-    // ── Eventos ──
+    
     btnAgregarProfesor.addActionListener(e -> agregarProfesor());
     btnListarProfesores.addActionListener(e -> listarProfesores());
     btnAgregarEstudiante.addActionListener(e -> agregarEstudiante());

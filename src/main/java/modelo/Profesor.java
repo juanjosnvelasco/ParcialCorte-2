@@ -55,14 +55,13 @@ public class Profesor extends persona {
 
 @Override
 public String mostrarInfo() {
-    return "Nombre: " + getNombre() + "\n" +
-           "Dirección: " + getDireccion() + "\n" +
-           "Teléfono: " + getTelefono() + "\n" +
-           "Fecha: " + getFechaNacimiento() + "\n" +
+    return super.mostrarInfo() + "\n" +
            "Cédula: " + cedula + "\n" +
            "Área: " + area + "\n" +
            "Salario/Hora: $" + String.format("%.2f", salarioHora) + "\n" +
            "Horas/Mes: " + horasMes + "\n" +
-           "Salario Total: $" + String.format("%.2f", calcularPago(true));
-}
+           "Salario Base: $" + String.format("%.2f", calcularPago(false)) + "\n" +
+           "Salario + Preparación (30%): $" + String.format("%.2f", calcularPago(true)) + "\n" +
+           "Prestaciones (19%): $" + String.format("%.2f", calcularPrestaciones());
+ }
 }
